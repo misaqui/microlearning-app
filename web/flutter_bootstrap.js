@@ -4,20 +4,26 @@
 (function () {
   'use strict';
   var startup = window.__microlearningStartup;
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.getRegistrations()
-      .then(function (registrations) {
-        registrations.forEach(function (registration) {
-          try {
-            if (new URL(registration.scope).origin === window.location.origin) {
-              registration.unregister().catch(function () {});
+  // Service-worker access can throw synchronously on restricted Safari modes.
+  // Cleanup is optional and must never prevent the Flutter engine from loading.
+  try {
+    if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
+      navigator.serviceWorker.getRegistrations()
+        .then(function (registrations) {
+          registrations.forEach(function (registration) {
+            try {
+              if (new URL(registration.scope).origin === window.location.origin) {
+                registration.unregister().catch(function () {});
+              }
+            } catch (_) {
+              // Invalid registrations must not prevent startup.
             }
-          } catch (_) {
-            // Invalid registrations must not prevent startup.
-          }
-        });
-      })
-      .catch(function () {});
+          });
+        })
+        .catch(function () {});
+    }
+  } catch (_) {
+    // Continue loading even when browser privacy settings block access.
   }
   try {
     _flutter.loader.load({
