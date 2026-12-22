@@ -27,7 +27,7 @@
           var appRunner = await engineInitializer.initializeEngine();
           startup.stage('Abriendo tus lecturas…');
           await appRunner.runApp();
-          startup.ready();
+          startup.stage('Esperando a que se muestre la aplicación…');
         } catch (_) {
           startup.fail();
         }
