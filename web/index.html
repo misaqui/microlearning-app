@@ -47,6 +47,9 @@
           document.getElementById('startup').remove();
         }
       };
+      window.addEventListener('flutter-first-frame', function () {
+        window.__microlearningStartup.ready();
+      }, { once: true });
       window.addEventListener('unhandledrejection', function () {
         window.__microlearningStartup.fail();
       });
