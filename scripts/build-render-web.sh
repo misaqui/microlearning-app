@@ -14,4 +14,4 @@ flutter create --platforms=web --project-name microlearning_hub --no-pub .
 flutter pub get --enforce-lockfile
 flutter analyze --no-pub
 flutter test --no-pub
-flutter build web --release --no-pub
+flutter build web --release --no-pub --pwa-strategy=none --no-web-resources-cdn
